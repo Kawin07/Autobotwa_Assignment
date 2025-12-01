@@ -24,3 +24,26 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+.waveform {
+  display: grid;
+  grid-template-columns: repeat(20, 1fr);
+  gap: 4px;
+  height: 80px;
+  align-items: end;
+}
+.waveform.small { height: 30px; gap: 2px; }
+.waveform::before { content: ''; }
+.waveform div { background: #6366f1; height: 20%; transform-origin: bottom; border-radius: 4px; opacity: .75; animation: none; }
+
+.waveform.playing div { animation: pulse 1s linear infinite alternate; }
+.waveform.playing div:nth-child(odd) { animation-duration: 1.3s; }
+.waveform.playing div:nth-child(3n) { animation-duration: 0.8s; }
+
+@keyframes pulse { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+
+.waveform:not(.initialized) { position: relative; }
+
+button, a { transition: background-color .2s, transform .2s, box-shadow .2s; }
+button:hover, a:hover { transform: translateY(-2px); }
+

@@ -1,0 +1,73 @@
+.insetHighlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.insetHighlight::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(to left, rgba(167, 139, 250, 0.08), transparent);
+  pointer-events: none;
+}
+
+.glassSheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glassSheen::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 70%
+  );
+  animation: shimmer 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%) translateY(-100%);
+  }
+  100% {
+    transform: translateX(100%) translateY(100%);
+  }
+}
+
+.cardPulse {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glassSheen::before {
+    animation: none;
+  }
+  
+  .cardPulse {
+    animation: none;
+  }
+  
+  .glassSheen::before {
+    transform: translateX(0) translateY(0);
+  }
+}
